@@ -1,5 +1,5 @@
-import java.util.LinkedList;
-import java.util.List;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 public class TrainApp {
 
@@ -7,31 +7,20 @@ public class TrainApp {
 
         System.out.println("=== Train Consist Management App ===");
 
-        // LinkedList for train consist
-        LinkedList<String> trainConsist = new LinkedList<>();
+        // LinkedHashSet for ordered unique train formation
+        Set<String> trainFormation = new LinkedHashSet<>();
 
         // Add bogies
-        trainConsist.add("Engine");
-        trainConsist.add("Sleeper");
-        trainConsist.add("AC");
-        trainConsist.add("Cargo");
-        trainConsist.add("Guard");
+        trainFormation.add("Engine");
+        trainFormation.add("Sleeper");
+        trainFormation.add("Cargo");
+        trainFormation.add("Guard");
 
-        System.out.println("\nInitial Train Consist:");
-        System.out.println(trainConsist);
+        // Attempt duplicate
+        trainFormation.add("Sleeper"); // duplicate ignored
 
-        // Insert Pantry Car at position 2
-        trainConsist.add(2, "Pantry Car");
-
-        System.out.println("\nAfter inserting Pantry Car at position 2:");
-        System.out.println(trainConsist);
-
-        // Remove first and last bogie
-        trainConsist.removeFirst();
-        trainConsist.removeLast();
-
-        // Final consist
-        System.out.println("\nFinal Train Consist:");
-        System.out.println(trainConsist);
+        // Display formation
+        System.out.println("\nFinal Train Formation:");
+        System.out.println(trainFormation);
     }
 }
